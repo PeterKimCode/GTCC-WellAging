@@ -44,7 +44,7 @@ test('research institute has director identity and textbooks linked from news',(
  const textbooks=fs.readFileSync(path.join(root,'online-textbooks.html'),'utf8');
  const library=new JSDOM(textbooks);
  const cards=[...library.window.document.querySelectorAll('.textbook-card')];
- assert.equal(cards.length,61);
+ assert.equal(cards.length,62);
  const firstBooks=[
    ['노인학의 이해','6af07115d0a65c4f1af0ad2b'],
    ['웰에이징과 삶의 설계','6af07171b9f7b0c3c980e477'],
@@ -68,7 +68,7 @@ test('research institute has director identity and textbooks linked from news',(
    assert.equal(doc.querySelector('.textbook-overview h3').textContent,card.querySelector('h3').textContent);
    const cover=doc.querySelector('.textbook-detail-cover img').getAttribute('src');
    assert.equal(cover,card.querySelector('img').getAttribute('src'));
-   assert.match(cover,/\.jpg$/);
+   assert.match(cover,/\.(?:jpg|png)$/);
    assert.match(doc.querySelector('.textbook-meta').textContent,/ISBN: \d{13}/);
    assert.ok(doc.querySelector('.textbook-lead').textContent.trim());
    assert.ok(doc.querySelector('.textbook-back[href="online-textbooks.html"]'));
